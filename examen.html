@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Global de Ciencia Política</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .opcion-btn {
+            transition: all 0.3s ease;
+        }
+        .opcion-btn.correcta {
+            background-color: #10B981 !important; /* green-500 */
+            color: white !important;
+            border-color: #059669 !important; /* green-600 */
+        }
+        .opcion-btn.incorrecta {
+            background-color: #EF4444 !important; /* red-500 */
+            color: white !important;
+            border-color: #DC2626 !important; /* red-600 */
+        }
+        .opcion-btn:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-12 px-6">
+
+    <main class="container mx-auto max-w-2xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Examen Global
+            </h1>
+            <p class="text-xl text-gray-600">
+                Pon a prueba tu dominio de los conceptos clave.
+            </p>
+        </header>
+
+        <div class_id="quiz-container" class="bg-white rounded-xl shadow-2xl p-8 md:p-10">
+            
+            <!-- Contenedor de Pregunta -->
+            <div id="pregunta-container" class="mb-6">
+                <h2 id="pregunta-texto" class="text-2xl font-semibold text-gray-900 mb-2"></h2>
+                <p id="pregunta-numero" class="text-sm font-medium text-gray-500"></p>
+            </div>
+
+            <!-- Contenedor de Opciones -->
+            <div id="opciones-container" class="space-y-4 mb-6">
+                <!-- Las opciones se generarán aquí -->
+            </div>
+
+            <!-- Contenedor de Feedback -->
+            <div id="feedback-container" class="hidden p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <h3 id="feedback-titulo" class="text-lg font-semibold mb-2"></h3>
+                <p id="feedback-explicacion" class="text-gray-700"></p>
+            </div>
+
+            <!-- Botón de Siguiente -->
+            <button id="siguiente-btn" class="hidden w-full mt-8 p-3 bg-blue-600 text-white rounded-lg font-semibold text-lg transition-all duration-300 hover:bg-blue-700">
+                Siguiente
+            </button>
+
+            <!-- Contenedor de Resultado -->
+            <div id="resultado-container" class="hidden text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">¡Examen completado!</h2>
+                <p id="resultado-texto" class="text-2xl text-gray-700"></p>
+                <a href="index.html" class="inline-block mt-8 p-3 bg-blue-600 text-white rounded-lg font-semibold text-lg transition-all duration-300 hover:bg-blue-700">
+                    Volver al Portal
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const preguntas = [
+            {
+                pregunta: "¿Cuáles son los tres componentes de la gobernabilidad según Antonio Camou?",
+                opciones: [
+                    { texto: "Eficacia, Legitimidad y Estabilidad", esCorrecta: true },
+                    { texto: "Democracia, Burocracia y Autoridad", esCorrecta: false },
+                    { texto: "Poder, Ideología y Coerción", esCorrecta: false },
+                    { texto: "Estado, Mercado y Sociedad Civil", esCorrecta: false }
+                ],
+                explicacion: "Camou define la gobernabilidad como un equilibrio dinámico entre demandas y respuestas, sostenido por tres pilares: Eficacia (capacidad de lograr metas), Legitimidad (consenso y derecho a gobernar) y Estabilidad (capacidad de durar y adaptarse)."
+            },
+            {
+                pregunta: "¿Cuál es la diferencia clave entre 'gobernabilidad' (tradicional) y 'gobernanza' (moderna)?",
+                opciones: [
+                    { texto: "La gobernanza se enfoca solo en el sector privado.", esCorrecta: false },
+                    { texto: "La gobernabilidad es un proceso cooperativo y la gobernanza es unilateral.", esCorrecta: false },
+                    { texto: "La gobernabilidad es unilateral (solo el gobierno) y la gobernanza es un proceso cooperativo en red (gobierno, mercado, sociedad).", esCorrecta: true },
+                    { texto: "No hay diferencia, son sinónimos.", esCorrecta: false }
+                ],
+                explicacion: "El análisis distingue la 'gobernabilidad' como la capacidad unilateral del gobierno para imponer su voluntad, mientras que la 'gobernanza' es el nuevo paradigma de dirección compartida y en red entre actores públicos, privados y sociales."
+            },
+            {
+                pregunta: "Según el análisis del Capítulo 7 (Estado, Monocracia y Democracia), ¿cuál es 'la regla' y cuál 'la excepción' en la historia política?",
+                opciones: [
+                    { texto: "Regla: Democracia / Excepción: Monocracia", esCorrecta: false },
+                    { texto: "Regla: Monocracia (dictadura) / Excepción: Democracia", esCorrecta: true },
+                    { texto: "Regla: Anarquía / Excepción: Estado", esCorrecta: false },
+                    { texto: "Regla: Oligarquía / Excepción: Tiranía", esCorrecta: false }
+                ],
+                explicacion: "El texto invierte la perspectiva común, argumentando que la Monocracia (dictadura) es la norma histórica y global ('la regla'), mientras que la democracia liberal es un fenómeno raro y reciente ('la excepción')."
+            },
+            {
+                pregunta: "¿Qué distingue a un régimen totalitario de uno autoritario, según la clasificación de Linz?",
+                opciones: [
+                    { texto: "Los autoritarios son militares y los totalitarios son civiles.", esCorrecta: false },
+                    { texto: "Los totalitarios tienen una ideología global y terror sistemático; los autoritarios tienen principios vagos y represión arbitraria.", esCorrecta: true },
+                    { texto: "Los totalitarios son de izquierda y los autoritarios de derecha.", esCorrecta: false },
+                    { texto: "Los autoritarios permiten elecciones, los totalitarios no.", esCorrecta: false }
+                ],
+                explicacion: "La distinción clave de Linz se basa en la intensidad: el Totalitarismo busca controlar *todo* (doctrina global, terror sistemático), mientras que el Autoritarismo es menos intenso y se legitima en grandes principios (patria, orden), usando una represión más discontinua."
+            },
+            {
+                pregunta: "Louis Althusser introduce el concepto de 'Aparatos Ideológicos de Estado' (AIE). ¿Cuál identifica como el AIE dominante en la sociedad capitalista moderna?",
+                opciones: [
+                    { texto: "La Iglesia", esCorrecta: false },
+                    { texto: "Los Medios de Comunicación", esCorrecta: false },
+                    { texto: "La Familia", esCorrecta: false },
+                    { texto: "La Escuela", esCorrecta: true }
+                ],
+                explicacion: "Althusser argumenta que la Escuela ha reemplazado a la Iglesia como el AIE dominante, ya que toma a todos los niños y les inculca la ideología dominante (sumisión, 'reglas') bajo un velo de neutralidad."
+            },
+            {
+                pregunta: "¿Qué concepto central usa Pierre Bourdieu para describir el conjunto de conocimientos, competencias y referencias que se heredan de la familia y que la escuela valora y recompensa?",
+                opciones: [
+                    { texto: "Habitus", esCorrecta: false },
+                    { texto: "Capital Cultural", esCorrecta: true },
+                    { texto: "Violencia Simbólica", esCorrecta: false },
+                    { texto: "Capital Económico", esCorrecta: false }
+                ],
+                explicacion: "El Capital Cultural es el concepto nuclear. Es la 'moneda' cultural (lenguaje, referencias, etc.) que los 'herederos' (clases altas) traen de casa y que coincide con la cultura que la escuela exige, dándoles una ventaja automática."
+            },
+            {
+                pregunta: "¿Cómo llama Bourdieu a la forma de dominación 'suave' y no-física que se ejerce con la complicidad inconsciente del dominado (ej. en 'La Dominación Masculina')?",
+                opciones: [
+                    { texto: "Violencia Simbólica", esCorrecta: true },
+                    { texto: "Visión Androcéntrica", esCorrecta: false },
+                    { texto: "Habitus", esCorrecta: false },
+                    { texto: "Opresión Estructural", esCorrecta: false }
+                ],
+                explicacion: "La Violencia Simbólica es la clave del argumento: es una dominación que funciona porque los dominados (ej. las mujeres) han incorporado inconscientemente las categorías de los dominadores (el habitus) para percibirse a sí mismos."
+            },
+            {
+                pregunta: "¿Cuál es la principal crítica de Giovanni Sartori a la ciencia política 'americanizada'?",
+                opciones: [
+                    { texto: "Es demasiado histórica y filosófica.", esCorrecta: false },
+                    { texto: "Se enfoca demasiado en la 'ciencia aplicada' y olvida la teoría.", esCorrecta: false },
+                    { texto: "Su obsesión por la cuantificación ('cuantitativismo') ha hecho que olvide el 'método del logos' (pensar y definir conceptos).", esCorrecta: true },
+                    { texto: "Es etnocéntrica y solo estudia a Europa.", esCorrecta: false }
+                ],
+                explicacion: "Sartori condena la 'americanización' por su obsesión con las técnicas estadísticas, lo que lleva a una 'irrelevancia precisa'. Su lema es 'Pensar antes de contar', priorizando la lógica y la definición de conceptos."
+            },
+            {
+                pregunta: "¿Cómo defiende Josep M. Colomer a la ciencia política de las críticas de Sartori?",
+                opciones: [
+                    { texto: "Dice que la ciencia política debe ser 'blanda' como la filosofía.", esCorrecta: false },
+                    { texto: "Argumenta que la disciplina está siguiendo el modelo 'duro' de la Economía y está en los primeros 'niveles del conocimiento' (definición y medición).", esCorrecta: true },
+                    { texto: "Afirma que la cuantificación es inútil y debe abandonarse.", esCorrecta: false },
+                    { texto: "Propone enfocarse solo en los 'clásicos' como Platón y Maquiavelo.", esCorrecta: false }
+                ],
+                explicacion: "Colomer reencuadra el debate: la Economía es un modelo 'duro', y la ciencia política está en su juventud, intentando pasar del Nivel 1 (definición, donde estaba Sartori) a los niveles 2, 3 y 4 (medición, hipótesis, teoría)."
+            },
+            {
+                pregunta: "¿Qué concepto usa Bourdieu para describir las 'disposiciones' o estructuras sociales (como la clase o el género) que se inscriben en el cuerpo y se sienten 'naturales'?",
+                opciones: [
+                    { texto: "Capital Social", esCorrecta: false },
+                    { texto: "Doxa", esCorrecta: false },
+                    { texto: "Habitus", esCorrecta: true },
+                    { texto: "Campo", esCorrecta: false }
+                ],
+                explicacion: "El Habitus es el 'hardware' donde se instala la ideología. Son las estructuras sociales (como la dominación masculina o la clase) hechas cuerpo, que guían nuestras posturas, gustos y percepciones como si fueran 'naturales'."
+            },
+            {
+                pregunta: "En la teoría de Althusser, ¿cuál es el mecanismo por el cual la ideología 'llama' a un individuo y lo constituye como un 'sujeto' (libre y, a la vez, sujetado)?",
+                opciones: [
+                    { texto: "Reproducción Social", esCorrecta: false },
+                    { texto: "Interpelación", esCorrecta: true },
+                    { texto: "Falsa Conciencia", esCorrecta: false },
+                    { texto: "Coerción", esCorrecta: false }
+                ],
+                explicacion: "La Interpelación ('hailing') es el proceso. Al 'llamarnos' (ej. '¡Oiga, usted!'), la ideología nos hace reconocernos como sujetos libres, lo cual, paradójicamente, es el mecanismo que asegura nuestra sumisión voluntaria al orden."
+            },
+            {
+                pregunta: "¿Qué es el 'Público No Estatal', según el análisis sobre Gobernanza?",
+                opciones: [
+                    { texto: "Un espacio donde servicios públicos (salud, educación) son gestionados por actores privados u ONG, pero financiados y regulados por el Estado.", esCorrecta: true },
+                    { texto: "Cualquier empresa que no cotiza en bolsa.", esCorrecta: false },
+                    { texto: "El concepto de 'sociedad civil' de Althusser.", esCorrecta: false },
+                    { texto: "La burocracia estatal que no es elegida por el público.", esCorrecta: false }
+                ],
+                explicacion: "Este concepto es clave en la Nueva Gestión Pública. Rompe la dicotomía 'estatal vs. privado', permitiendo al Estado delegar la ejecución (gestión) mientras mantiene la responsabilidad pública (financiación y regulación)."
+            }
+        ];
+
+        let preguntaActualIndex = 0;
+        let puntuacion = 0;
+
+        const preguntaTextoEl = document.getElementById('pregunta-texto');
+        const preguntaNumeroEl = document.getElementById('pregunta-numero');
+        const opcionesContainerEl = document.getElementById('opciones-container');
+        const feedbackContainerEl = document.getElementById('feedback-container');
+        const feedbackTituloEl = document.getElementById('feedback-titulo');
+        const feedbackExplicacionEl = document.getElementById('feedback-explicacion');
+        const siguienteBtnEl = document.getElementById('siguiente-btn');
+        const resultadoContainerEl = document.getElementById('resultado-container');
+        const resultadoTextoEl = document.getElementById('resultado-texto');
+        const quizContainerEl = document.getElementById('quiz-container');
+
+        function mostrarPregunta() {
+            // Ocultar feedback y botón de siguiente
+            feedbackContainerEl.classList.add('hidden');
+            siguienteBtnEl.classList.add('hidden');
+
+            // Limpiar opciones anteriores
+            opcionesContainerEl.innerHTML = '';
+
+            // Obtener pregunta actual
+            const pregunta = preguntas[preguntaActualIndex];
+
+            // Mostrar texto y número de pregunta
+            preguntaTextoEl.textContent = pregunta.pregunta;
+            preguntaNumeroEl.textContent = `Pregunta ${preguntaActualIndex + 1} de ${preguntas.length}`;
+
+            // Crear y mostrar botones de opción
+            pregunta.opciones.forEach(opcion => {
+                const boton = document.createElement('button');
+                boton.textContent = opcion.texto;
+                boton.classList.add('opcion-btn', 'block', 'w-full', 'p-4', 'text-left', 'text-lg', 'bg-white', 'border-2', 'border-gray-300', 'rounded-lg', 'hover:bg-gray-50', 'hover:border-blue-400', 'focus:outline-none', 'focus:ring-2', 'focus:ring-blue-500');
+                
+                boton.addEventListener('click', () => seleccionarRespuesta(opcion, boton));
+                opcionesContainerEl.appendChild(boton);
+            });
+        }
+
+        function seleccionarRespuesta(opcion, botonElement) {
+            // Deshabilitar todos los botones de opción
+            const botones = opcionesContainerEl.querySelectorAll('.opcion-btn');
+            botones.forEach(btn => btn.disabled = true);
+
+            // Verificar la respuesta
+            verificarRespuesta(opcion.esCorrecta, opcion.texto, botonElement);
+        }
+
+        function verificarRespuesta(esCorrecta, textoOpcion, botonElement) {
+            const pregunta = preguntas[preguntaActualIndex];
+
+            if (esCorrecta) {
+                puntuacion++;
+                botonElement.classList.add('correcta');
+                feedbackTituloEl.textContent = '¡Correcto!';
+                feedbackTituloEl.className = 'text-lg font-semibold mb-2 text-green-700';
+            } else {
+                botonElement.classList.add('incorrecta');
+                feedbackTituloEl.textContent = 'Incorrecto';
+                feedbackTituloEl.className = 'text-lg font-semibold mb-2 text-red-700';
+
+                // Resaltar la respuesta correcta
+                const botones = opcionesContainerEl.querySelectorAll('.opcion-btn');
+                preguntas[preguntaActualIndex].opciones.forEach((opc, index) => {
+                    if (opc.esCorrecta) {
+                        botones[index].classList.add('correcta');
+                    }
+                });
+            }
+
+            // Mostrar explicación y botón de siguiente
+            feedbackExplicacionEl.textContent = pregunta.explicacion;
+            feedbackContainerEl.classList.remove('hidden');
+            siguienteBtnEl.classList.remove('hidden');
+        }
+
+        function siguientePregunta() {
+            preguntaActualIndex++;
+            if (preguntaActualIndex < preguntas.length) {
+                mostrarPregunta();
+            } else {
+                mostrarResultados();
+            }
+        }
+
+        function mostrarResultados() {
+            // Ocultar contenedor de preguntas y mostrar resultados
+            quizContainerEl.innerHTML = ''; // Limpia todo el contenido del quiz
+            resultadoContainerEl.classList.remove('hidden');
+            quizContainerEl.appendChild(resultadoContainerEl); // Mueve el resultado dentro
+
+            resultadoTextoEl.textContent = `Tu puntuación: ${puntuacion} de ${preguntas.length}`;
+        }
+
+        // Event listener para el botón de siguiente
+        siguienteBtnEl.addEventListener('click', siguientePregunta);
+
+        // Iniciar el quiz
+        mostrarPregunta();
+    </script>
+</body>
+</html>
